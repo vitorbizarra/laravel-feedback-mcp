@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Tools\SubmitFeedback;
 use Laravel\Mcp\Server;
 
 class FeedbackServer extends Server
@@ -29,7 +30,7 @@ class FeedbackServer extends Server
      * @var array<int, class-string<\Laravel\Mcp\Server\Tool>>
      */
     protected array $tools = [
-        //
+        SubmitFeedback::class,
     ];
 
     /**
