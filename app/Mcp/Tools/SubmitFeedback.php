@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Actions\CreateFeedback;
 use Illuminate\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
@@ -28,15 +29,13 @@ class SubmitFeedback extends Tool
     /**
      * Handle the tool request.
      */
-    public function handle(Request $request): Response
+    public function handle(Request $request, CreateFeedback $action): Response
     {
-        $request->validate($this->rules());
+        $data = $request->validate($this->rules());
 
-        $name = $request->string('name')->value();
-        $email = $request->string('email')->value();
-        $feedback = $request->string('feedback')->value();
+        $action->handle($data['name'], $data['email'], $data['feedback']);
 
-        return Response::text("Name: $name\nEmail: $email\nFeedback: $feedback");
+        return Response::text('The feedback has been submitted successfully.');
     }
 
     /**
